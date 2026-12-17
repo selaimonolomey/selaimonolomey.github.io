@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selaimon Olomey — Mechanical Engineering Portfolio</title>
+<meta name="description" content="Engineering portfolio of Selaimon Olomey, graduate mechanical engineer (Macquarie University): industry internship, honours thesis and design projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&family=Josefin+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --band: #eaf5fc;
+        --ink: #111;
+        --text: #2b2b2b;
+        --muted: #5f6b73;
+        --accent: #0b6fb8;
+        --line: #d6e6f2;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; color: var(--text); background: #fff; font-size: 14.5px; line-height: 1.6; letter-spacing: .015em; }
+    a { color: inherit; }
+    img { display: block; }
+
+    /* ---------- Header band ---------- */
+    .masthead { background: var(--band); }
+    .masthead .inner { max-width: 1180px; margin: 0 auto; padding: 30px 32px 26px; display: flex; align-items: center; gap: 28px; }
+    .masthead .name { flex: 1; min-width: 0; }
+    .masthead h1 { font-weight: 900; font-size: 64px; line-height: .95; letter-spacing: -.02em; color: var(--ink); text-transform: uppercase; }
+    .masthead .role { margin-top: 12px; font-weight: 600; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+    .masthead .divider { width: 2px; align-self: stretch; background: var(--ink); }
+    .contacts { list-style: none; display: grid; gap: 9px; font-weight: 600; font-size: 14px; }
+    .contacts li { display: flex; align-items: center; gap: 10px; }
+    .contacts a { text-decoration: none; }
+    .contacts a:hover { color: var(--accent); }
+    .ico { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; flex: none; }
+    .ico svg { width: 14px; height: 14px; fill: #fff; }
+    .qr-box { display: none; text-align: center; }
+    #qr { width: 78px; height: 78px; }
+    #qr img, #qr canvas { width: 78px !important; height: 78px !important; }
+    .qr-lbl { font-size: 9px; color: var(--muted); margin-top: 3px; letter-spacing: .05em; }
+
+    nav { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 5; }
+    nav .inner { max-width: 1180px; margin: 0 auto; padding: 0 32px; display: flex; gap: 26px; overflow-x: auto; }
+    nav a { font-family: 'Josefin Sans', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; text-decoration: none; padding: 13px 0 11px; white-space: nowrap; color: var(--muted); }
+    nav a:hover { color: var(--accent); }
+    nav a.pdf { margin-left: auto; color: var(--accent); }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 8px 32px 30px; }
+
+    /* ---------- Intro ---------- */
+    .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 34px; padding: 26px 0 8px; align-items: start; }
+    .intro p { font-size: 15px; }
+    .intro p + p { margin-top: 10px; }
+    .label { font-weight: 700; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { border: 1.5px solid var(--ink); border-radius: 3px; padding: 3px 9px; font-size: 12px; font-weight: 600; }
+    .edu { margin-top: 16px; font-size: 13.5px; }
+    .edu strong { color: var(--ink); }
+
+    /* ---------- Project blocks ---------- */
+    section.project { padding-top: 26px; break-inside: avoid; }
+    .bar { background: var(--band); padding: 12px 18px 9px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+    .bar h2 { font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); line-height: 1.15; }
+    .bar .meta { font-weight: 600; font-size: 12.5px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+    .sub { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); font-weight: 500; }
+
+    .gallery { display: grid; gap: 14px; margin-top: 14px; }
+    .gallery.c2 { grid-template-columns: 1fr 1fr; }
+    .gallery.c3 { grid-template-columns: repeat(3, 1fr); }
+    .gallery figure { background: #eef2f5; overflow: hidden; position: relative; }
+    .gallery img { width: 100%; height: var(--sh, 270px); object-fit: cover; }
+    .gallery img.fit { object-fit: contain; background: #fff; }
+    .gallery figure:has(img.fit) { background: #fff; border: 1px solid var(--line); }
+    .gallery figure:has(img.fit) figcaption { position: static; background: var(--band); color: var(--ink); }
+    .gallery figcaption { position: absolute; left: 0; bottom: 0; background: rgba(17,17,17,.78); color: #fff; font-size: 11px; font-weight: 600; letter-spacing: .04em; padding: 4px 9px; }
+
+    .whr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 16px; }
+    .whr h3 { font-weight: 700; font-size: 16px; letter-spacing: .08em; color: var(--ink); margin-bottom: 6px; }
+    .whr ul { padding-left: 18px; }
+    .whr li { margin-bottom: 6px; }
+    .whr li::marker { color: var(--ink); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+    .stat { border-left: 4px solid var(--ink); background: var(--band); padding: 10px 14px; }
+    .stat .num { font-weight: 900; font-size: 28px; color: var(--ink); line-height: 1.1; }
+    .stat .lbl { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.35; margin-top: 2px; }
+
+    /* side-by-side layout: media left, text right */
+    .side { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; margin-top: 14px; align-items: start; }
+    .side .gallery { margin-top: 0; }
+    .side .stack h3 { font-weight: 700; font-size: 16px; letter-spacing: .08em; color: var(--ink); margin: 0 0 6px; }
+    .side .stack ul { padding-left: 18px; margin-bottom: 12px; }
+    .side .stack li { margin-bottom: 6px; }
+
+    .takeaway { margin-top: 16px; border-left: 4px solid var(--accent); padding: 10px 16px; background: #f6fafd; font-size: 14px; }
+    .takeaway strong { color: var(--ink); }
+
+    footer { background: var(--band); margin-top: 34px; }
+    footer .inner { max-width: 1180px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 500; }
+
+    /* ---------- Phones / tablets ---------- */
+    @media screen and (max-width: 900px) {
+        .masthead .inner { flex-direction: column; align-items: flex-start; padding: 24px 20px 20px; gap: 16px; }
+        .masthead h1 { font-size: 42px; }
+        .masthead .role { font-size: 13px; }
+        .masthead .divider { display: none; }
+        nav .inner, main, footer .inner { padding-left: 20px; padding-right: 20px; }
+        .intro, .whr, .side { grid-template-columns: 1fr; gap: 14px; }
+        .stats { grid-template-columns: 1fr 1fr; }
+        .gallery.c3 { grid-template-columns: 1fr 1fr; }
+        .gallery img { height: min(var(--sh, 270px), 220px); }
+        .bar { flex-direction: column; gap: 2px; }
+        .bar h2 { font-size: 21px; }
+    }
+
+    /* ---------- Print / PDF (A4) ---------- */
+    @media print {
+        @page { size: A4; margin: 0; }
+        @page :not(:first) { margin-top: 9mm; }
+        body { font-size: 11.2px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        nav, .web-only { display: none !important; }
+        .qr-box { display: block; }
+        .masthead .inner, main, footer .inner { max-width: none; padding-left: 10mm; padding-right: 10mm; }
+        .masthead .inner { padding: 16px 10mm 14px; gap: 18px; }
+        .masthead .name { flex: none; }
+        .masthead h1 { font-size: 31px; white-space: nowrap; }
+        .masthead .role { font-size: 9.6px; letter-spacing: .06em; }
+        .masthead .divider { margin-left: auto; }
+        .masthead .role { font-size: 11px; margin-top: 8px; }
+        .contacts { font-size: 10.5px; gap: 5px; }
+        .ico { width: 19px; height: 19px; } .ico svg { width: 10px; height: 10px; }
+        main { padding-top: 0; padding-bottom: 0; }
+        .intro { padding: 12px 0 0; gap: 22px; }
+        .intro p { font-size: 11.6px; }
+        .intro { padding-top: 18px !important; }
+        #armor .side { grid-template-columns: 1fr; }
+        #armor .stack { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 18px; }
+        .tag { font-size: 9.5px; padding: 2px 7px; }
+        .label { font-size: 9.5px; }
+        .edu { font-size: 10.2px; margin-top: 10px; }
+        section.project { padding-top: 13px; }
+        section.page-break { break-before: page; padding-top: 0; }
+        main { padding-bottom: 9mm; }
+        .bar { padding: 7px 12px 5px; }
+        .bar h2 { font-size: 19px; }
+        .bar .meta { font-size: 9.5px; }
+        .sub { font-size: 10.2px; margin-top: 6px; }
+        .gallery { gap: 9px; margin-top: 9px; }
+        .gallery img { height: var(--ph, 175px); }
+        .gallery figcaption { font-size: 8.5px; padding: 2px 7px; }
+        .whr { gap: 18px; margin-top: 9px; }
+        .whr h3, .side .stack h3 { font-size: 12px; margin-bottom: 3px; }
+        .whr li, .side .stack li { margin-bottom: 3px; }
+        .side { gap: 18px; margin-top: 9px; }
+        .side .stack ul { margin-bottom: 6px; }
+        .stats { gap: 9px; margin-top: 9px; }
+        .stat { padding: 6px 10px; }
+        .stat .num { font-size: 24px; }
+        .stat .lbl { font-size: 10px; }
+        .takeaway { font-size: 10.4px; padding: 7px 12px; margin-top: 10px; }
+        footer { margin: 14px 0 0; }
+        footer .inner { padding: 9px 10mm; font-size: 9.5px; }
+    }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+    <div class="inner">
+        <div class="name">
+            <h1>Selaimon Olomey</h1>
+            <div class="role">Graduate Mechanical Engineer &nbsp;·&nbsp; Macquarie University</div>
+        </div>
+        <div class="divider"></div>
+        <ul class="contacts">
+            <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg></span><a href="mailto:selaimonolomey@gmail.com">selaimonolomey@gmail.com</a></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5z"/></svg></span><a href="https://www.linkedin.com/in/selaimon-olomey-325y3/">linkedin.com/in/selaimon-olomey-325y3</a></li>
+            <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>Sydney NSW</li>
+        </ul>
+        <div class="qr-box">
+            <div id="qr"></div>
+            <div class="qr-lbl">VIEW ONLINE</div>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="inner">
+        <a href="#armor">Experience</a>
+        <a href="#thesis">Thesis</a>
+        <a href="#carriage">Monorail</a>
+        <a href="#gearbox">Gearbox</a>
+        <a href="#marble">Marble Machine</a>
+        <a href="#hvac">HVAC</a>
+        <a href="#drone">Drone</a>
+        <a class="pdf" href="Selaimon-Olomey-Portfolio.pdf" download>Download PDF</a>
+    </div>
+</nav>
+
+<main>
+
+<div class="intro">
+    <div>
+        <p>
+            I'm a mechanical engineering graduate from Macquarie University (Bachelor of Engineering (Honours), completed December 2026).
+            As an engineering and project management intern at Armor Cases, I took custom manufactured products from first customer enquiry
+            through production and quality control to shipping.
+        </p>
+        <p>
+            At university I led the design and build of a motor-driven monorail carriage, built a marble machine, and analysed a gearbox for a lunar crane.
+            My honours thesis compared machine learning models for detecting defects in metal 3D printing, and found the most accurate model was the
+            least reliable when the material changed.
+        </p>
+    </div>
+    <div>
+        <div class="label">Core skills</div>
+        <div class="tags">
+            <span class="tag">PTC Creo</span><span class="tag">SolidWorks</span><span class="tag">ANSYS FEA</span><span class="tag">ANSYS CFX</span>
+            <span class="tag">MATLAB</span><span class="tag">Python</span><span class="tag">AS1100 Drawings</span><span class="tag">Machine Learning</span>
+            <span class="tag">3D Printing</span><span class="tag">Laser Cutting</span><span class="tag">Heat Transfer</span><span class="tag">Project Coordination</span>
+        </div>
+        <div class="edu"><strong>Macquarie University</strong> — Bachelor of Engineering (Honours), Mechanical Engineering. Completed December 2026.</div>
+    </div>
+</div>
+
+<!-- ===================== ARMOR CASES ===================== -->
+<section class="project" id="armor">
+    <div class="bar"><h2>Industry Experience — Armor Cases</h2><span class="meta">Sep – Dec 2026 · Auburn, Sydney</span></div>
+    <p class="sub">Mechanical Engineering / Project Manager Intern · custom road case design and manufacture</p>
+
+    <div class="side">
+        <div class="gallery c2" style="--sh:300px;--ph:395px">
+            <figure><img src="images/armor-case-trunk.png" alt="Custom road case with castors and open lid"><figcaption>Trunk case with castors</figcaption></figure>
+            <figure><img src="images/armor-case-wardrobe.png" alt="Custom wardrobe road case with shelving"><figcaption>Shelved wardrobe case</figcaption></figure>
+        </div>
+        <div class="stack">
+            <h3>What?</h3>
+            <ul>
+                <li>Managed customer projects from first enquiry through production to final delivery.</li>
+                <li>Worked with customers to pin down technical requirements, dimensions and custom specifications.</li>
+            </ul>
+            <h3>How?</h3>
+            <ul>
+                <li>Briefed the design team and coordinated drawing revisions through to sign-off.</li>
+                <li>Coordinated material cutting, assembly and quality control with the workshop, and arranged logistics and shipping.</li>
+            </ul>
+            <h3>Results</h3>
+            <ul>
+                <li>13 of 15 orders delivered by the deadline on 4-week lead times, with customers kept updated throughout.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><div class="num">15</div><div class="lbl">custom orders managed end to end</div></div>
+        <div class="stat"><div class="num">4 wks</div><div class="lbl">lead time per order, enquiry to delivery</div></div>
+        <div class="stat"><div class="num">87%</div><div class="lbl">delivered by the deadline (13 of 15)</div></div>
+        <div class="stat"><div class="num">4</div><div class="lbl">defective orders caught at QC before shipping</div></div>
+    </div>
+</section>
+
+<!-- ===================== THESIS ===================== -->
+<section class="project page-break" id="thesis">
+    <div class="bar"><h2>Thesis: Machine Learning for Defect Detection</h2><span class="meta">Honours · 2025 – 2026</span></div>
+    <p class="sub">Laser powder bed fusion (metal 3D printing) · SVM vs CNN vs physics-informed hybrid CNN</p>
+
+    <div class="gallery c2" style="--sh:300px;--ph:210px">
+        <figure><img class="fit" src="images/thesis-accuracy.png" alt="Accuracy within and across materials by model"><figcaption>Accuracy: training alloy vs new alloy</figcaption></figure>
+        <figure><img class="fit" src="images/thesis-latency.png" alt="Inference latency by model"><figcaption>Inference time vs 10 ms real-time limit</figcaption></figure>
+    </div>
+
+    <div class="whr">
+        <div>
+            <h3>What?</h3>
+            <ul>
+                <li>LPBF builds precision metal parts for aerospace and medical use, but defects are usually found only after the build.</li>
+                <li>Compared three models for classifying lack-of-fusion, nominal and keyhole melt pools from thermal images, and tested whether they still work on a new alloy.</li>
+            </ul>
+        </div>
+        <div>
+            <h3>How?</h3>
+            <ul>
+                <li>Generated 3,000 synthetic thermal images with a Rosenthal heat source model, half Ti-6Al-4V and half 316L stainless steel.</li>
+                <li>Trained an SVM, a CNN and a hybrid CNN on Ti-6Al-4V, then tested on 316L without retraining.</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Results</h3>
+            <ul>
+                <li>Hybrid scored highest on Ti-6Al-4V (97.8%, F1 0.978) but dropped most on 316L (71.6%).</li>
+                <li>The SVM was the most robust (75.7%) and the only model under the 10 ms real-time limit (0.35 ms per image).</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="takeaway"><strong>Takeaway:</strong> the most accurate model on one material was the least robust when the material changed. For a factory running several alloys, a simpler, faster model can be the better engineering choice. The next step is validating on real thermal imaging data.</div>
+</section>
+
+<!-- ===================== MONORAIL ===================== -->
+<section class="project" id="carriage">
+    <div class="bar"><h2>Monorail System — Blade Runner</h2><span class="meta">2024 · Team lead, 4 people</span></div>
+    <p class="sub">Motor-driven carriage designed and fabricated under schedule pressure</p>
+
+    <div class="gallery c2" style="--sh:330px;--ph:231px">
+        <figure><img src="images/carriage-cad.png" alt="Carriage CAD model"><figcaption>CAD model</figcaption></figure>
+        <figure><img src="images/carriage-built.png" alt="Built carriage on the track"><figcaption>Built carriage on the track</figcaption></figure>
+    </div>
+
+    <div class="whr">
+        <div><h3>What?</h3><ul><li>Designed a motor-driven monorail carriage to carry a load stably along a fixed track within strict size and load limits.</li></ul></div>
+        <div><h3>How?</h3><ul><li>Selected a 12 V DC geared motor from torque, speed and load requirements.</li><li>Recovered a late schedule by running CAD, FEA and fabrication prep in parallel.</li></ul></div>
+        <div><h3>Results</h3><ul><li>FEA found a stress concentration at a mounting bracket, fixed before cutting.</li><li>Delivered on time with zero rework.</li></ul></div>
+    </div>
+</section>
+
+<!-- ===================== GEARBOX ===================== -->
+<section class="project page-break" id="gearbox">
+    <div class="bar"><h2>Gearbox for a Lunar Space Crane</h2><span class="meta">2025</span></div>
+    <p class="sub">Gearbox specification and analysis under strict mass and torque limits</p>
+
+    <div class="gallery c3" style="--sh:250px;--ph:315px">
+        <figure><img src="images/gearbox-internals.png" alt="Gearbox internals"><figcaption>Purchased gear train</figcaption></figure>
+        <figure><img src="images/gearbox-cad.png" alt="Gearbox CAD model"><figcaption>CAD model (PTC Creo)</figcaption></figure>
+        <figure><img src="images/gearbox-built.png" alt="Assembled gearbox housing"><figcaption>Assembled (purchased components)</figcaption></figure>
+    </div>
+
+    <div class="whr">
+        <div><h3>What?</h3><ul><li>Specified a 3-stage gearbox from purchased components (aluminium high-torque stages, steel final stage) to lift a 30 kg payload within a 1.25 kg mass limit.</li></ul></div>
+        <div><h3>How?</h3><ul><li>Gear ratio and torque calculations, FEA validation in ANSYS, and drawings to AS1100.</li></ul></div>
+        <div><h3>Results</h3><ul><li>FEA caught a component at a factor of safety of 0.67; revised it to pass (FOS 1.02) within the mass budget, with more margin flagged as the next step before testing.</li></ul></div>
+    </div>
+</section>
+
+<!-- ===================== MARBLE ===================== -->
+<section class="project" id="marble">
+    <div class="bar"><h2>Marvellous Marble Machine</h2><span class="meta">2022</span></div>
+    <p class="sub">Mechanical sequencing and subsystem integration</p>
+
+    <div class="gallery c2" style="--sh:320px;--ph:367px">
+        <figure><img src="images/marble-render.png" alt="Marble machine render"><figcaption>Rendered design</figcaption></figure>
+        <figure><img src="images/marble-built.png" alt="Built marble machine"><figcaption>Built and running</figcaption></figure>
+    </div>
+
+    <div class="whr">
+        <div><h3>What?</h3><ul><li>A mechanical marble system showing energy transfer, motion control and sequencing, with continuous marble circulation.</li></ul></div>
+        <div><h3>How?</h3><ul><li>Designed ramps, levers and transfer mechanisms, and prototyped parts in rounds to improve reliability and timing.</li></ul></div>
+        <div><h3>Results</h3><ul><li>A fully working machine: marbles circulated continuously through every subsystem.</li></ul></div>
+    </div>
+</section>
+
+<!-- ===================== HVAC ===================== -->
+<section class="project page-break" id="hvac">
+    <div class="bar"><h2>HVAC Energy &amp; Sustainable Design</h2><span class="meta">2024</span></div>
+    <p class="sub">Energy-efficient HVAC for a multi-zone mechanical laboratory</p>
+
+    <div class="side">
+        <div class="gallery" style="--sh:380px;--ph:442px">
+            <figure><img class="fit" src="images/hvac-layout.jpg" alt="HVAC duct layout"><figcaption>Duct layout and air handling unit</figcaption></figure>
+        </div>
+        <div class="stack">
+            <h3>What?</h3>
+            <ul><li>Designed an HVAC system for a multi-zone lab, prioritising thermal comfort and indoor air quality.</li></ul>
+            <h3>How?</h3>
+            <ul><li>Calculated heating loads from occupancy, equipment and climate data.</li><li>Psychrometric analysis, vapour-compression cycle selection with modular units, duct sizing and an airside economiser.</li></ul>
+            <h3>Results</h3>
+            <ul><li>A compliant design that cuts energy use through free cooling and modular operation.</li></ul>
+        </div>
+    </div>
+</section>
+
+<!-- ===================== DRONE ===================== -->
+<section class="project" id="drone">
+    <div class="bar"><h2>Cool Burning Incendiary Drone</h2><span class="meta">2024</span></div>
+    <p class="sub">Modernising traditional Indigenous cool-burning practices</p>
+
+    <div class="side">
+        <div class="gallery" style="--sh:300px;--ph:364px">
+            <figure><img src="images/drone-render.png" alt="Drone render"><figcaption>Rendered drone design</figcaption></figure>
+        </div>
+        <div class="stack">
+            <h3>What?</h3>
+            <ul><li>A drone-assisted cool-burning system to reduce wildfire risk while keeping people away from the fire line.</li></ul>
+            <h3>How?</h3>
+            <ul><li>Modular system integrating fluid containment, ignition, thermal imaging and remote control.</li><li>Requirements, constraints and performance targets guided CAD, material selection and integration.</li></ul>
+            <h3>Results</h3>
+            <ul><li>A modular concept where each subsystem can be developed and replaced on its own.</li></ul>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="inner">
+        <span><strong>Selaimon Olomey</strong> · Graduate Mechanical Engineer</span>
+        <span>selaimonolomey@gmail.com · linkedin.com/in/selaimon-olomey-325y3</span>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+    try {
+        new QRCode(document.getElementById('qr'), { text: 'https://selaimonolomey.github.io/', width: 156, height: 156, correctLevel: QRCode.CorrectLevel.M });
+    } catch (e) {
+        document.querySelector('.qr-box').style.display = 'none';
+    }
+}
+</script>
+</body>
+</html>
